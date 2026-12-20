@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ernest G. Villanueva – UI/UX Designer</title>
+<meta name="description" content="Digital portfolio of Ernest G. Villanueva, an aspiring UI/UX designer.">
+
+<style>
+:root{
+  --paper:#F6F7F9; --card:#FFFFFF; --ink:#12203A; --muted:#55627A; --line:#D5DAE3;
+  --navy:#1F3A5F; --blue:#2450E0;
+  --sans:"Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+
+header.nav{position:sticky;top:0;z-index:5;background:rgba(246,247,249,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;flex-wrap:wrap}
+.nav b{font-family:var(--serif);font-size:1.05rem}
+.nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--muted);font-size:.93rem}
+.nav a:hover{color:var(--ink)}
+
+.hero{padding:64px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+.hero .role{font-size:1.2rem;color:var(--navy);margin:0 0 18px}
+.hero p.lead{max-width:34em;color:var(--muted);margin:0 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;border:2px solid var(--blue)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.ghost{color:var(--blue)}
+
+/* wireframe with annotations: the one memorable element */
+.wire{position:relative;background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:14px;box-shadow:6px 6px 0 var(--navy)}
+.wire .bar{height:10px;width:36%;background:var(--ink);border-radius:3px;margin-bottom:12px}
+.wire .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wire .blk{height:64px;border:1.5px dashed var(--muted);border-radius:6px}
+.wire .blk.sel{border:2px solid var(--blue);background:rgba(36,80,224,.07)}
+.wire .ln{height:8px;background:var(--line);border-radius:3px;margin:10px 0 0}
+.wire .ln.s{width:60%}
+.note{position:absolute;right:-10px;bottom:-26px;background:var(--navy);color:#fff;font-size:.8rem;line-height:1.35;padding:8px 12px;border-radius:6px;max-width:210px}
+
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--serif);font-size:2rem;line-height:1.15;margin:0 0 24px;letter-spacing:-.01em}
+h3{margin:0 0 4px;font-size:1.1rem}
+.sub{color:var(--muted);font-size:.93rem;margin:0 0 8px}
+.two{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
+.photo{position:relative;aspect-ratio:4/5;background:repeating-linear-gradient(45deg,#E8ECF3,#E8ECF3 10px,#F1F3F8 10px,#F1F3F8 20px);border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.85rem;padding:12px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prose p{max-width:62ch;margin:0 0 14px}
+.objective{border-left:4px solid var(--blue);padding:4px 0 4px 18px;margin-top:22px;max-width:62ch}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card ul{margin:8px 0 0;padding-left:1.1em}
+.card li{margin:3px 0}
+.edu .item{padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.edu .item:last-child{border:0;margin:0;padding:0}
+
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.shot{position:relative;aspect-ratio:16/10;background:repeating-linear-gradient(45deg,#E8ECF3,#E8ECF3 10px,#F1F3F8 10px,#F1F3F8 20px);border:1.5px solid var(--line);border-radius:8px;overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:.82rem;text-align:center;padding:10px}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.proj ul{max-width:62ch}
+
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.cert{margin:0}
+.cert .shot{aspect-ratio:4/3}
+.cert .shot img{object-fit:contain}
+.cert figcaption{margin-top:8px;font-size:.93rem;line-height:1.35}
+.cert figcaption span{display:block;color:var(--muted);font-size:.85rem}
+
+.contact a{font-weight:600}
+.contact ul{list-style:none;padding:0;margin:0}
+.contact li{margin:8px 0}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+
+@media (max-width:760px){
+  .hero .wrap,.two{grid-template-columns:1fr}
+  .photo{max-width:220px}
+  .shots{grid-template-columns:1fr}
+  .note{position:static;margin-top:14px;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <b>Ernest G. Villanueva</b>
+    <nav aria-label="Main"><ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education and skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Ernest G. Villanueva</h1>
+      <p class="role">Aspiring UI/UX Designer</p>
+      <p class="lead">I build web interfaces with HTML and CSS and care about keeping them clear and familiar to the people who use them.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my project</a>
+        <a class="btn ghost" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <div class="wire" aria-hidden="true">
+      <div class="bar"></div>
+      <div class="row"><div class="blk"></div><div class="blk sel"></div></div>
+      <div class="ln"></div><div class="ln s"></div>
+      <div class="note">Same layout, new hosting: users should not notice the move.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap two">
+    <div class="photo">
+      <span>Add your photo:<br>images/profile.jpg</span>
+      <img src="images/profile.jpg" alt="Portrait of Ernest G. Villanueva" onerror="this.remove()">
+    </div>
+    <div class="prose">
+      <h2>About me</h2>
+      <p>I am an Information Technology student at Panpacific University in Urdaneta, Pangasinan, with training in web front-end basics, networking, and computer systems. I enjoy turning a website into something people can use without having to think about it.</p>
+      <p>I learned how much users value familiarity when I moved my TopLux website to a new host without changing its interface. I also learned to listen to users first during my on-the-job training in a customer-facing store.</p>
+      <div class="objective">
+        <h3>Career objective</h3>
+        <p>To work as a UI/UX Designer, designing clean and easy-to-use interfaces with a user-first mindset, while growing my skills in design, usability, and front-end development.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION + SKILLS -->
+<section id="education">
+  <div class="wrap">
+    <h2>Education and skills</h2>
+    <div class="grid">
+      <div class="card edu">
+        <h3>Education</h3>
+        <div class="item">
+          <strong>Panpacific University</strong>
+          <p class="sub">Urdaneta, Pangasinan | 2024 to present</p>
+          <span class="todo">Bachelor of Science and Information Technology</span>, expected graduation <span class="todo">2027</span>
+        </div>
+        <div class="item">
+          <strong>Rosales National High School</strong>
+          <p class="sub">Rosales, Pangasinan | 2018 to 2024</p>
+        </div>
+        <div class="item">
+          <strong>Balungao Central School</strong>
+          <p class="sub">Balungao, Pangasinan | 2012 to 2018</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Web and front-end</h3>
+        <ul>
+          <li>HTML and CSS</li>
+          <li>Website development</li>
+          <li>Maintaining an existing website interface</li>
+        </ul>
+        <h3 style="margin-top:18px">Programming</h3>
+        <ul>
+          <li>Python</li>
+          <li>Javascript</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Software and cloud</h3>
+        <ul>
+          <li>Microsoft Word and Microsoft 365</li>
+          <li>Cloud computing fundamentals</li>
+          <li>Website hosting and deployment (Vercel)</li>
+        </ul>
+        <h3 style="margin-top:18px">Working with users</h3>
+        <ul>
+          <li>Answering customer inquiries</li>
+          <li>Identifying customer needs</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>IT foundations</h3>
+        <ul>
+          <li>Computer hardware troubleshooting</li>
+          <li>Networking fundamentals</li>
+          <li>System installation and configuration</li>
+          <li>Cybersecurity fundamentals</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap proj">
+    <h2>Projects and accomplishments</h2>
+    <h3>TopLux: luxury car dealership website</h3>
+    <p class="sub">Front end, hosting, and documentation</p>
+    <div class="shots">
+      <div class="shot"><span>Add screenshot:<br>images/toplux-1.jpg</span><img src="images/toplux-1.jpeg" alt="TopLux website homepage" onerror="this.remove()"></div>
+      <div class="shot"><span>Add screenshot:<br>images/toplux-2.jpg</span><img src="images/toplux-2.jpeg" alt="TopLux website inside page" onerror="this.remove()"></div>
+    </div>
+    <ul>
+      <li>Developed a website for a luxury car dealership, originally hosted on Firebase.</li>
+      <li>Moved hosting, backend, and database to Vercel while keeping the interface and user experience unchanged.</li>
+      <li>Wrote project documentation covering objectives, features, front-end and back-end tools, limitations, and suggested improvements.</li>
+    </ul>
+    <p>Live site: <a href="https://toplux.vercel.app">My Toplux Website</a></p>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="wrap">
+    <h2>Certificates and training</h2>
+    <p class="sub">Only real certificates you earned. Replace each placeholder with a clear, readable image.</p>
+    <div class="certs">
+      <figure class="cert"><div class="shot"><span>images/certs/html-essentials.jpeg</span><img src="images/certs/html-essentials.jpeg" alt="HTML Essentials certificate" onerror="this.remove()"></div><figcaption>HTML Essentials<span>Cisco Networking Academy × JS Institute, 2026</span></figcaption></figure>
+      <figure class="cert"><div class="shot"><span>images/certs/mos-word.jpeg</span><img src="images/certs/mos-word.png" alt="Microsoft Office Specialist Word Associate certificate" onerror="this.remove()"></div><figcaption>Microsoft Office Specialist: Word Associate<span>Microsoft, 2026</span></figcaption></figure>
+      <figure class="cert"><div class="shot"><span>images/certs/cloud-computing.jpeg</span><img src="images/certs/cloud-computing.jpeg" alt="Introduction to Cloud Computing certificate" onerror="this.remove()"></div><figcaption>Introduction to Cloud Computing<span>Simplilearn SkillUp, 2026</span></figcaption></figure>
+      <figure class="cert"><div class="shot"><span>images/certs/industrial-networking.jpeg</span><img src="images/certs/industrial-networking.jpeg" alt="Industrial Networking Essentials certificate" onerror="this.remove()"></div><figcaption>Industrial Networking Essentials<span>Cisco Networking Academy, 2025</span></figcaption></figure>
+      <figure class="cert"><div class="shot"><span>images/certs/tesda-servers.jpeg</span><img src="images/certs/tesda-servers.jpeg" alt="Setting Up Computer Servers certificate" onerror="this.remove()"></div><figcaption>Setting Up Computer Servers<span>TESDA, 2025</span></figcaption></figure>
+      <figure class="cert"><div class="shot"><span>images/certs/tesda-maintenance.jpeg</span><img src="images/certs/tesda-maintenance.jpeg" alt="Maintaining Computer Systems and Networks certificate" onerror="this.remove()"></div><figcaption>Maintaining Computer Systems and Networks<span>TESDA, 2025</span></figcaption></figure>
+      <figure class="cert"><div class="shot"><span>images/certs/tesda-installing.jpeg</span><img src="images/certs/tesda-installing.jpeg" alt="Installing and Configuring Computer Systems certificate" onerror="this.remove()"></div><figcaption>Installing and Configuring Computer Systems<span>TESDA, 2025</span></figcaption></figure>
+      <figure class="cert"><div class="shot"><span>images/certs/python-essentials.jpeg</span><img src="images/certs/python-essentials.jpeg" alt="Python Essentials 1 certificate" onerror="this.remove()"></div><figcaption>Python Essentials 1<span>Cisco Networking Academy × OpenEDG, 2024</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap prose">
+    <h2>Work experience</h2>
+    <h3>On-the-job training, Jed Autoshop, Rosales Branch II</h3>
+    <p class="sub">Carmen, Rosales, Pangasinan | February 27 to March 11, 2024</p>
+    <ul>
+      <li>Assisted customers in finding products and answered inquiries about products, returns, and store policies.</li>
+      <li>Worked with staff to meet customer needs and learned to listen to users and understand what they are looking for.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap contact">
+    <h2>Contact</h2>
+    <ul>
+      <li>Email: <a href="https://mail.google.com/mail/u/0/?to=ernestvillanueva953@gmail.com&tf=cm"target="_blank">ernestvillanueva953@gmail.com</a></li>
+      <li>Location: Balungao, Pangasinan, Philippines</li>
+      <li>GitHub: <a href="https://github.com/ernestvillz">https://github.com/ernestvillz</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Ernest G. Villanueva</div></footer>
+</body>
+</html>
